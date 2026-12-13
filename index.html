@@ -1,0 +1,963 @@
+<!DOCTYPE htm
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VORTEX TOOLS — Direktori Kali Linux</title>
+<meta name="description" content="Vortex Tools — direktori lengkap tool Kali Linux dengan pencarian dan kategori.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f472b6'/%3E%3Cstop offset='.5' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 3a9 9 0 1 1-9 9' stroke='url(%23g)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Cpath d='M12 7a5 5 0 1 1-5 5' stroke='url(%23g)' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='1.5' fill='url(%23g)'/%3E%3C/svg%3E">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ============ DESIGN TOKEN — satu tema untuk semuanya ============ */
+  :root {
+    --bg: #0a0a0d;
+    --surface: #131318;
+    --surface-2: #1a1a22;
+    --border: #26262f;
+    --border-hi: #3a3a48;
+    --text: #f0f0f2;
+    --muted: #8a8a96;
+    --accent: #17ece9aa;
+    --accent-2: #a78bfa;
+    --accent-3: #60d0fa;
+    --accent-4: #f472b6;
+    --danger: #ef4444;
+    --success: #4ade80;
+    --glow: rgba(25, 218, 183, 0.6705882352941176);
+    --ring: rgba(28, 245, 245, 0.5058823529411764);
+    --grad-brand: linear-gradient(135deg, var(--accent), var(--accent-2));
+    --grad-text: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+    --grad-logo: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+    --grad-hero: linear-gradient(120deg, var(--accent-2), var(--accent-3), var(--accent-4));
+    --r-sm: 8px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; min-height: 100vh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; top: -20%; left: 50%;
+    transform: translateX(-50%); width: 80vw; height: 80vw;
+    max-width: 900px; max-height: 900px;
+    background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
+    filter: blur(80px); z-index: -1; pointer-events: none;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  /* ============ LOGO — satu marka untuk semua tempat ============ */
+  .vortex-logo svg {
+    width: var(--logo-size, 36px); height: var(--logo-size, 36px);
+    animation: spin 10s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.4));
+    display: block;
+  }
+  .vortex-logo svg .ring1 { stroke: url(#logoGrad1); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .vortex-logo svg .ring2 { stroke: url(#logoGrad2); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .vortex-logo svg .core  { fill: url(#logoGrad1); }
+  .brand-text {
+    font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase;
+    background: var(--grad-text);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+
+  /* ============ AUTH (LOGIN / DAFTAR) ============ */
+  .auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .auth-card {
+    width: 100%; max-width: 400px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-xl); padding: 40px 32px; box-shadow: var(--shadow);
+  }
+  .auth-logo { display: flex; flex-direction: column; align-items: center; margin-bottom: 28px; }
+  .auth-logo .vortex-logo { --logo-size: 56px; margin-bottom: 12px; }
+  .auth-logo .brand-text { font-size: 20px; letter-spacing: 3px; }
+  .auth-logo .tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+  .auth-tabs {
+    display: flex; gap: 4px; margin-bottom: 24px;
+    background: var(--bg); border-radius: var(--r-md); padding: 4px;
+  }
+  .auth-tabs button {
+    flex: 1; padding: 10px; border: none; border-radius: var(--r-sm);
+    background: transparent; color: var(--muted);
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: inherit; transition: all 0.2s;
+  }
+  .auth-tabs button.active { background: var(--accent); color: #fff; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 12px; font-weight: 600;
+    color: var(--muted); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .form-group input {
+    width: 100%; padding: 12px 14px;
+    border-radius: var(--r-md); border: 1px solid var(--border);
+    background: var(--bg); color: var(--text);
+    font-size: 15px; outline: none; font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+  .btn {
+    width: 100%; padding: 13px; border-radius: var(--r-md); border: none;
+    background: var(--grad-brand); color: #fff;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    font-family: inherit; margin-top: 8px;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px var(--glow); }
+  .msg {
+    padding: 10px 14px; border-radius: var(--r-sm);
+    font-size: 13px; margin-bottom: 16px; display: none;
+  }
+  .msg.error { background: rgba(239, 68, 68, 0.15); color: #fca5a5; display: block; }
+  .msg.success { background: rgba(74, 222, 128, 0.15); color: #86efac; display: block; }
+  .hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 20px; }
+
+  /* ============ APP SHELL ============ */
+  .app { display: none; flex-direction: column; min-height: 100vh; }
+  .app.active { display: flex; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10, 10, 13, 0.85); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: 12px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; text-decoration: none; flex-shrink: 0; }
+  .brand .vortex-logo { --logo-size: 36px; }
+  .brand .brand-text { font-size: 15px; line-height: 1.15; }
+  .brand .brand-sub {
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent-2); font-weight: 600;
+  }
+
+  .nav-menu {
+    display: flex; align-items: center; gap: 4px;
+    list-style: none; flex-wrap: wrap;
+  }
+  .nav-menu button {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: transparent; border: none; color: var(--muted);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    padding: 8px 12px; border-radius: var(--r-md);
+    font-family: inherit; text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-menu button svg {
+    width: 16px; height: 16px; flex-shrink: 0;
+    stroke: currentColor; fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .nav-menu button:hover { color: var(--text); background: var(--surface); }
+  .nav-menu button.active { color: #fff; background: var(--accent); }
+
+  .nav-user { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .nav-user .email { font-size: 12px; color: var(--muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-user .avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--grad-brand);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff;
+  }
+  .btn-logout {
+    padding: 6px 12px; border-radius: var(--r-sm);
+    border: 1px solid var(--border); background: transparent;
+    color: var(--muted); font-size: 11px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+
+  /* ============ PAGES ============ */
+  .page { display: none; }
+  .page.active-page { display: block; }
+
+  .hero { text-align: center; padding: 64px 24px 32px; max-width: 860px; margin: 0 auto; }
+  .hero .vortex-logo { --logo-size: 72px; margin: 0 auto 22px; }
+  .hero .tagline {
+    font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--accent-2); margin-bottom: 14px; font-weight: 600;
+  }
+  .hero h1 { font-size: clamp(30px, 6vw, 50px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 12px; }
+  .hero h1 .grad {
+    background: var(--grad-hero);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 580px; margin: 0 auto; }
+  .hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .btn-hero {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: var(--r-md); border: none;
+    background: var(--grad-brand); color: #fff;
+    font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-hero:hover { transform: translateY(-1px); box-shadow: 0 6px 24px var(--glow); }
+  .btn-hero.ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-hero.ghost:hover { border-color: var(--accent); }
+  .btn-hero svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* stat cards */
+  .stats {
+    max-width: 860px; margin: 8px auto 0; padding: 0 24px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .stat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 18px 20px; text-align: center;
+  }
+  .stat-card .num {
+    font-size: 26px; font-weight: 800;
+    background: var(--grad-text);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .stat-card .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  /* popular chips */
+  .popular { max-width: 860px; margin: 26px auto 0; padding: 0 24px; }
+  .popular h2 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; font-weight: 600; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 7px 14px; border-radius: 100px;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-size: 13px; font-family: inherit; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .chip:hover { border-color: var(--accent); background: var(--surface-2); }
+  .chip .n { font-family: ui-monospace, 'SF Mono', monospace; font-weight: 600; }
+
+  /* ============ TOOLS BROWSER ============ */
+  .search-filter {
+    max-width: 1200px; margin: 0 auto; padding: 0 24px 18px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .search-box {
+    display: flex; gap: 8px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--r-lg); padding: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+  .search-box input {
+    flex: 1; background: transparent; border: none; outline: none;
+    color: var(--text); font-size: 15px; padding: 10px 14px;
+    font-family: inherit; min-width: 0;
+  }
+  .search-box input::placeholder { color: var(--muted); }
+  .search-box svg {
+    width: 20px; height: 20px; stroke: var(--muted); fill: none;
+    stroke-width: 2; stroke-linecap: round; margin: 13px 0 0 14px; flex-shrink: 0;
+  }
+  .search-box kbd {
+    align-self: center; margin-right: 10px; flex-shrink: 0;
+    font-size: 11px; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 6px; padding: 2px 8px; background: var(--bg);
+    font-family: ui-monospace, monospace;
+  }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .filters button {
+    padding: 5px 13px; border-radius: 100px; border: 1px solid var(--border);
+    background: transparent; color: var(--muted); font-size: 12px;
+    cursor: pointer; font-family: inherit; transition: all 0.2s;
+  }
+  .filters button:hover { color: var(--text); border-color: var(--accent); }
+  .filters button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .tool-count { max-width: 1200px; margin: 0 auto; padding: 0 24px 12px; color: var(--muted); font-size: 13px; }
+
+  .tool-list { max-width: 1200px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 8px; }
+  .tool-item {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-md); padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; transition: border-color 0.2s, background 0.2s;
+  }
+  .tool-item:hover { border-color: var(--accent); background: var(--surface-2); }
+  .tool-info { flex: 1; min-width: 0; }
+  .tool-name {
+    font-family: ui-monospace, 'SF Mono', monospace; font-size: 14px;
+    font-weight: 600; color: var(--text); margin-bottom: 2px;
+    word-break: break-all; display: inline;
+  }
+  .tool-cat {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase;
+    font-weight: 600; margin-left: 10px; white-space: nowrap;
+  }
+  .tool-cat::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .tool-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .tool-actions { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+  .tool-link, .tool-copy {
+    padding: 6px 12px; border-radius: var(--r-sm); border: 1px solid var(--border);
+    color: var(--muted); font-size: 11px; text-decoration: none;
+    white-space: nowrap; transition: all 0.2s; background: transparent;
+    font-family: inherit; cursor: pointer;
+  }
+  .tool-link:hover { border-color: var(--accent); color: var(--accent-2); }
+  .tool-copy:hover { border-color: var(--success); color: var(--success); }
+  .empty { text-align: center; padding: 60px 24px; color: var(--muted); }
+
+  /* ============ KALI DIRECTORY (kategori) ============ */
+  .cat-grid {
+    max-width: 1200px; margin: 0 auto; padding: 8px 24px 80px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px;
+  }
+  .cat-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 18px 20px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; font-family: inherit; text-align: left; color: var(--text);
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    width: 100%;
+  }
+  .cat-card:hover { border-color: var(--accent); background: var(--surface-2); transform: translateY(-2px); }
+  .cat-card .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .cat-card .cname { font-weight: 600; font-size: 14px; }
+  .cat-card .ccat { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+  .cat-card .cnt {
+    margin-left: auto; font-size: 13px; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 100px; padding: 3px 12px; color: var(--muted);
+  }
+  .cat-note { max-width: 1200px; margin: 0 auto; padding: 0 24px 8px; color: var(--muted); font-size: 13.5px; }
+  .cat-note a { color: var(--accent-2); text-decoration: none; }
+  .cat-note a:hover { text-decoration: underline; }
+
+  /* ============ ABOUT ============ */
+  .about-grid {
+    max-width: 860px; margin: 0 auto; padding: 8px 24px 80px;
+    display: grid; gap: 12px;
+  }
+  .about-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--r-lg); padding: 22px 24px;
+  }
+  .about-card h2 {
+    font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 9px;
+  }
+  .about-card h2 svg {
+    width: 18px; height: 18px; stroke: var(--accent-2); fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0;
+  }
+  .about-card p { color: var(--muted); font-size: 13.5px; }
+  .about-card p + p { margin-top: 8px; }
+  .about-card a { color: var(--accent-2); text-decoration: none; }
+  .about-card a:hover { text-decoration: underline; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    margin-top: auto; border-top: 1px solid var(--border);
+    padding: 32px 24px; text-align: center; color: var(--muted); font-size: 13px;
+  }
+  footer .footer-logo { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  footer .vortex-logo { --logo-size: 22px; }
+  footer .brand-text { font-size: 13px; }
+  footer .disclaimer { font-size: 11.5px; margin-top: 6px; opacity: 0.75; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .nav-user .email { display: none; }
+  }
+  @media (max-width: 768px) {
+    nav { flex-wrap: wrap; padding: 10px 16px; row-gap: 6px; }
+    .brand { order: 1; }
+    .nav-user { order: 2; margin-left: auto; }
+    .nav-menu {
+      order: 3; width: 100%;
+      flex-wrap: nowrap; overflow-x: auto;
+      padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+    }
+    .nav-menu button { font-size: 12px; padding: 7px 10px; white-space: nowrap; }
+    .hero { padding: 44px 16px 26px; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 16px; }
+    .stat-card { padding: 12px 8px; }
+    .stat-card .num { font-size: 20px; }
+    .popular { padding: 0 16px; }
+    .search-filter { padding: 0 16px 14px; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+    .filters button { white-space: nowrap; flex-shrink: 0; }
+    .tool-count { padding: 0 16px 10px; }
+    .tool-list { padding: 0 16px 60px; }
+    .tool-item { flex-direction: column; align-items: stretch; gap: 10px; }
+    .tool-actions { width: 100%; }
+    .tool-link, .tool-copy { flex: 1; text-align: center; }
+    .cat-grid { grid-template-columns: 1fr; padding: 8px 16px 60px; }
+    .about-grid { padding: 8px 16px 60px; }
+    .search-box kbd { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG gradient defs — dipakai semua instance logo -->
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+  <defs>
+    <linearGradient id="logoGrad1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="logoGrad2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Template logo — disalin ke setiap tempat via JS -->
+<template id="logoTpl">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="ring1" d="M12 3a9 9 0 1 1-9 9"/>
+    <path class="ring2" d="M12 7a5 5 0 1 1-5 5"/>
+    <circle class="core" cx="12" cy="12" r="1.5"/>
+  </svg>
+</template>
+
+<!-- ==================== AUTH (LOGIN/DAFTAR) ==================== -->
+<div class="auth-wrap" id="authWrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="vortex-logo" data-logo></div>
+      <div class="brand-text">Vortex Tools</div>
+      <div class="tag">Masuk untuk lanjut</div>
+    </div>
+
+    <div class="auth-tabs">
+      <button id="tabLogin" class="active" type="button" onclick="switchTab('login')">Masuk</button>
+      <button id="tabRegister" type="button" onclick="switchTab('register')">Daftar</button>
+    </div>
+
+    <div class="msg" id="msg" role="alert"></div>
+
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="kamu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Kata Sandi</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn">Masuk</button>
+    </form>
+
+    <form id="registerForm" style="display:none;" onsubmit="doRegister(event)">
+      <div class="form-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="kamu@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="regPassword">Kata Sandi</label>
+        <input type="password" id="regPassword" placeholder="minimal 6 karakter" required minlength="6">
+      </div>
+      <div class="form-group">
+        <label for="regPassword2">Konfirmasi Sandi</label>
+        <input type="password" id="regPassword2" placeholder="ulangi sandi" required minlength="6">
+      </div>
+      <button type="submit" class="btn">Daftar</button>
+    </form>
+
+    <div class="hint">
+      Demo auth — data disimpan di browser (localStorage).<br>
+      Bukan production. Jangan pakai sandi asli.
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP (SETELAH LOGIN) ==================== -->
+<div class="app" id="app">
+
+  <nav aria-label="Navigasi utama">
+    <a class="brand" href="#" onclick="showPage('home'); return false;">
+      <span class="vortex-logo" data-logo></span>
+      <span>
+        <span class="brand-text">Vortex</span><br>
+        <span class="brand-sub">Tools</span>
+      </span>
+    </a>
+    <ul class="nav-menu">
+      <li><button type="button" data-page="home" class="active" onclick="showPage('home')">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        Home</button></li>
+      <li><button type="button" data-page="tools" onclick="showPage('tools')">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.6 5.6L3 18v3h3l6.1-6.1a4.2 4.2 0 0 0 5.6-5.6l-2.9 2.9-2.1-2.1 2.9-2.9z"/></svg>
+        Tools</button></li>
+      <li><button type="button" data-page="kali" onclick="showPage('kali')">
+        <svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
+        Kali Directory</button></li>
+      <li><button type="button" data-page="about" onclick="showPage('about')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        About</button></li>
+    </ul>
+    <div class="nav-user">
+      <span class="email" id="navEmail"></span>
+      <div class="avatar" id="navAvatar">U</div>
+      <button class="btn-logout" type="button" onclick="doLogout()">Keluar</button>
+    </div>
+  </nav>
+
+  <!-- PAGE: HOME -->
+  <div id="page-home" class="page">
+    <div class="hero">
+      <div class="vortex-logo" data-logo></div>
+      <div class="tagline">Vortex Tools</div>
+      <h1><span class="grad"></span> Kali Linux </h1>
+      <p>Direktori lengkap tool Kali Linux — cari, filter per kategori, dan buka dokumentasi resminya. Semuanya di satu tempat.</p>
+      <div class="hero-actions">
+        <button class="btn-hero" type="button" onclick="showPage('tools')">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          Jelajahi Tools
+        </button>
+        <button class="btn-hero ghost" type="button" onclick="showPage('kali')">
+          <svg viewBox="0 0 24 24"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></svg>
+          Lihat Kategori
+        </button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-card"><div class="num" id="statTools">—</div><div class="lbl">Tool Terdaftar</div></div>
+      <div class="stat-card"><div class="num" id="statCats">—</div><div class="lbl">Kategori</div></div>
+      <div class="stat-card"><div class="num">kali.org</div><div class="lbl">Sumber Data</div></div>
+    </div>
+    <div class="popular">
+      <h2>Tool Populer</h2>
+      <div class="chip-row" id="popularRow"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: TOOLS (browser lengkap) -->
+  <div id="page-tools" class="page">
+    <div class="hero">
+      <div class="tagline">Semua Tools</div>
+      <h1>Cari <span class="grad">tool</span> kamu.</h1>
+      <p>Ketik nama tool atau kata kunci, atau filter per kategori.</p>
+    </div>
+    <div class="search-filter">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari tool... (misal: nmap, sqlmap, hashcat)" autocomplete="off">
+        <kbd>/</kbd>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="tool-count" id="toolCount" role="status"></div>
+    <div class="tool-list" id="toolList"></div>
+  </div>
+
+  <!-- PAGE: KALI DIRECTORY (kategori) -->
+  <div id="page-kali" class="page">
+    <div class="hero">
+      <div class="tagline">Direktori</div>
+      <h1>Kali <span class="grad">Tools</span> per Kategori</h1>
+      <p>Semua tool Kali Linux yang ada di website resmi, dikelompokkan per kategori. Untuk belajar dan referensi.</p>
+    </div>
+    <div class="cat-note">
+      Kategori mengikuti pengelompokan resmi Kali (metapackage <span style="font-family:ui-monospace,monospace;">kali-tools-*</span>).
+      Sumber: <a href="https://www.kali.org/tools/" target="_blank" rel="noopener">kali.org/tools</a>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+
+  <!-- PAGE: ABOUT -->
+  <div id="page-about" class="page">
+    <div class="hero">
+      <div class="tagline">Tentang</div>
+      <h1>VORTEX <span class="grad">TOOLS</span></h1>
+      <p>Direktori tool Kali Linux — informasi publik untuk belajar dan referensi.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h2><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1-9 9"/><path d="M12 7a5 5 0 1 1-5 5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> Apa ini?</h2>
+        <p>Vortex Tools adalah direktori (bukan tool eksekusi) berisi <b id="aboutCount">—</b> tool yang tersedia di Kali Linux, lengkap dengan deskripsi singkat, kategori, dan tautan ke dokumentasi resmi. Cocok dipakai untuk mencari tool yang tepat saat belajar jaringan, keamanan web, forensik, dan DFIR.</p>
+        <p>Data dikumpulkan langsung dari website resmi Kali Linux sehingga nama, deskripsi, dan tautan selalu mengikuti sumber aslinya.</p>
+      </div>
+      <div class="about-card">
+        <h2><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Sumber &amp; tautan</h2>
+        <p>Daftar tool: <a href="https://www.kali.org/tools/" target="_blank" rel="noopener">kali.org/tools</a> — kategori mengikuti metapackage resmi (<span style="font-family:ui-monospace,monospace;">kali-tools-*</span>).</p>
+        <p>Tool tambahan di luar website resmi ditautkan ke <a href="https://pkg.kali.org/" target="_blank" rel="noopener">pkg.kali.org</a> (database paket Kali).</p>
+      </div>
+      <div class="about-card">
+        <h2><svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg> Disclaimer</h2>
+        <p>Tool-tool di Kali Linux dirancang untuk pengujian keamanan yang sah (sistem milik sendiri, lab, atau dengan izin tertulis). Gunakan hanya untuk belajar di lingkungan yang kamu miliki izinnya. Kamu bertanggung jawab penuh atas penggunaanmu sendiri.</p>
+      </div>
+      <div class="about-card">
+        <h2><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h3M7 14h5"/></svg> Akun &amp; privasi</h2>
+        <p>Login di halaman ini hanya demo: akun disimpan di localStorage browser kamu, tidak dikirim ke server mana pun. Karena itu, jangan pakai kata sandi asli.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">
+      <span class="vortex-logo" data-logo></span>
+      <span class="brand-text">Vortex Tools</span>
+    </div>
+    <div>Direktori tool Kali Linux — informasi publik untuk belajar.</div>
+    <div class="disclaimer">Gunakan hanya di sistem yang kamu miliki izin untuk mengujinya.</div>
+  </footer>
+
+</div>
+
+<script>
+// ============================================================
+//  DATA — semua tool Kali (dari kali.org/tools + paket tambahan)
+// ============================================================
+const TOOLS = [{"name":"0trace","cat":"network","desc":"Traceroute dalam koneksi TCP yang sudah ada.","url":"https://www.kali.org/tools/0trace/","site":true},{"name":"above","cat":"network","desc":"Analisis jaringan.","url":"https://www.kali.org/tools/above/","site":true},{"name":"adaptixc2","cat":"c2","desc":"Framework C2 & emulasi adversarial yang bisa diperluas.","url":"https://www.kali.org/tools/adaptixc2/","site":true},{"name":"afflib","cat":"forensics","desc":"Library format forensik Advanced Forensic Format (AFF).","url":"https://www.kali.org/tools/afflib/","site":true},{"name":"aflplusplus","cat":"exploit","desc":"Fuzzer American Fuzzy Lop plus plus (AFL++).","url":"https://www.kali.org/tools/aflplusplus/","site":true},{"name":"aircrack-ng","cat":"wireless","desc":"Crack password WiFi.","url":"https://www.kali.org/tools/aircrack-ng/","site":true},{"name":"airgeddon","cat":"wireless","desc":"Suite audit WiFi (script).","url":"https://www.kali.org/tools/airgeddon/","site":true},{"name":"amass","cat":"recon","desc":"OSINT & subdomain enumeration.","url":"https://www.kali.org/tools/amass/","site":true},{"name":"apache-users","cat":"network","desc":"Enumerasi username pada Apache UserDir.","url":"https://www.kali.org/tools/apache-users/","site":true},{"name":"apktool","cat":"forensics","desc":"Reverse engineering APK.","url":"https://www.kali.org/tools/apktool/","site":true},{"name":"arjun","cat":"web","desc":"Enumerasi parameter HTTP.","url":"https://www.kali.org/tools/arjun/","site":true},{"name":"armitage","cat":"c2","desc":"GUI Metasploit.","url":"https://www.kali.org/tools/armitage/","site":true},{"name":"arping","cat":"recon","desc":"Ping via ARP.","url":"https://www.kali.org/tools/arping/","site":true},{"name":"arpwatch","cat":"network","desc":"Monitor ARP.","url":"https://www.kali.org/tools/arpwatch/","site":true},{"name":"arsenal-ng","cat":"system","desc":"Launcher tool.","url":"https://www.kali.org/tools/arsenal-ng/","site":true},{"name":"asleap","cat":"wireless","desc":"Crack LEAP.","url":"https://www.kali.org/tools/asleap/","site":true},{"name":"assetfinder","cat":"recon","desc":"Cari domain & subdomain terkait.","url":"https://www.kali.org/tools/assetfinder/","site":true},{"name":"autopsy","cat":"forensics","desc":"Platform forensik digital.","url":"https://www.kali.org/tools/autopsy/","site":true},{"name":"autorecon","cat":"recon","desc":"Recon otomatis multi-tool.","url":"https://www.kali.org/tools/autorecon/","site":true},{"name":"azurehound","cat":"ad","desc":"Azure AD recon.","url":"https://www.kali.org/tools/azurehound/","site":true},{"name":"backdoor-factory","cat":"post","desc":"Patch binary dengan backdoor.","url":"https://www.kali.org/tools/backdoor-factory/","site":true},{"name":"bed","cat":"vuln","desc":"Fuzzer protokol.","url":"https://www.kali.org/tools/bed/","site":true},{"name":"beef-xss","cat":"exploit","desc":"Browser exploitation.","url":"https://www.kali.org/tools/beef-xss/","site":true},{"name":"bettercap","cat":"network","desc":"Framework MITM modern.","url":"https://www.kali.org/tools/bettercap/","site":true},{"name":"binwalk","cat":"forensics","desc":"Analisis & ekstrak firmware.","url":"https://www.kali.org/tools/binwalk/","site":true},{"name":"binwalk3","cat":"forensics","desc":"Library & tool analisis binary blob dan executable.","url":"https://www.kali.org/tools/binwalk3/","site":true},{"name":"bloodhound","cat":"ad","desc":"AD relationship mapping.","url":"https://www.kali.org/tools/bloodhound/","site":true},{"name":"bloodhound-ce-python","cat":"ad","desc":"BloodHound CE (Python).","url":"https://www.kali.org/tools/bloodhound-ce-python/","site":true},{"name":"bloodhound.py","cat":"ad","desc":"Collector BloodHound berbasis Impacket (Python 3).","url":"https://www.kali.org/tools/bloodhound.py/","site":true},{"name":"bloodyad","cat":"post","desc":"AD privilege escalation.","url":"https://www.kali.org/tools/bloodyad/","site":true},{"name":"bluelog","cat":"wireless","desc":"Log Bluetooth.","url":"https://www.kali.org/tools/bluelog/","site":true},{"name":"blueranger","cat":"wireless","desc":"Locate Bluetooth.","url":"https://www.kali.org/tools/blueranger/","site":true},{"name":"bluesnarfer","cat":"wireless","desc":"Bluetooth attack.","url":"https://www.kali.org/tools/bluesnarfer/","site":true},{"name":"bopscrk","cat":"password","desc":"Generate wordlist personal.","url":"https://www.kali.org/tools/bopscrk/","site":true},{"name":"braa","cat":"recon","desc":"Mass SNMP scanner.","url":"https://www.kali.org/tools/braa/","site":true},{"name":"btscanner","cat":"wireless","desc":"Scan Bluetooth.","url":"https://www.kali.org/tools/btscanner/","site":true},{"name":"bulk-extractor","cat":"forensics","desc":"Ekstrak informasi dari disk tanpa parsing filesystem.","url":"https://www.kali.org/tools/bulk-extractor/","site":true},{"name":"bully","cat":"wireless","desc":"Serangan WPS.","url":"https://www.kali.org/tools/bully/","site":true},{"name":"burpsuite","cat":"web","desc":"Platform web security testing.","url":"https://www.kali.org/tools/burpsuite/","site":true},{"name":"bytecode-viewer","cat":"exploit","desc":"Lihat bytecode Java.","url":"https://www.kali.org/tools/bytecode-viewer/","site":true},{"name":"cadaver","cat":"c2","desc":"WebDAV client.","url":"https://www.kali.org/tools/cadaver/","site":true},{"name":"caido","cat":"web","desc":"Web security testing toolkit modern.","url":"https://www.kali.org/tools/caido/","site":true},{"name":"caido-cli","cat":"recon","desc":"Toolkit audit keamanan web (versi CLI).","url":"https://www.kali.org/tools/caido-cli/","site":true},{"name":"capstone","cat":"exploit","desc":"Library disassembler (engine Capstone).","url":"https://www.kali.org/tools/capstone/","site":true},{"name":"ccrypt","cat":"post","desc":"Enkripsi file.","url":"https://www.kali.org/tools/ccrypt/","site":true},{"name":"cewl","cat":"password","desc":"Generate wordlist dari website.","url":"https://www.kali.org/tools/cewl/","site":true},{"name":"cherrytree","cat":"report","desc":"Catatan hierarkis.","url":"https://www.kali.org/tools/cherrytree/","site":true},{"name":"chirp","cat":"wireless","desc":"Program radio.","url":"https://www.kali.org/tools/chirp/","site":true},{"name":"chisel","cat":"c2","desc":"Tunnel TCP/UDP via HTTP.","url":"https://www.kali.org/tools/chisel/","site":true},{"name":"chisel-common-binaries","cat":"c2","desc":"Binary siap pakai untuk tunnel chisel.","url":"https://www.kali.org/tools/chisel-common-binaries/","site":true},{"name":"chkrootkit","cat":"forensics","desc":"Deteksi rootkit.","url":"https://www.kali.org/tools/chkrootkit/","site":true},{"name":"chntpw","cat":"password","desc":"Edit password Windows.","url":"https://www.kali.org/tools/chntpw/","site":true},{"name":"cisco-auditing-tool","cat":"password","desc":"Scan router Cisco untuk celah keamanan.","url":"https://www.kali.org/tools/cisco-auditing-tool/","site":true},{"name":"cisco-global-exploiter","cat":"vuln","desc":"Eksploitasi kerentanan Cisco yang cepat.","url":"https://www.kali.org/tools/cisco-global-exploiter/","site":true},{"name":"cisco-ocs","cat":"vuln","desc":"Scanner Cisco massal.","url":"https://www.kali.org/tools/cisco-ocs/","site":true},{"name":"cisco-torch","cat":"vuln","desc":"Scanner perangkat Cisco.","url":"https://www.kali.org/tools/cisco-torch/","site":true},{"name":"clang","cat":"system","desc":"Compiler C.","url":"https://pkg.kali.org/pkg/clang","site":false},{"name":"cmospwd","cat":"password","desc":"Recover BIOS password.","url":"https://www.kali.org/tools/cmospwd/","site":true},{"name":"code-oss","cat":"system","desc":"Editor kode.","url":"https://www.kali.org/tools/code-oss/","site":true},{"name":"commix","cat":"web","desc":"Command injection.","url":"https://www.kali.org/tools/commix/","site":true},{"name":"copy-router-config","cat":"vuln","desc":"Salin konfigurasi Cisco via SNMP.","url":"https://www.kali.org/tools/copy-router-config/","site":true},{"name":"cowpatty","cat":"wireless","desc":"Crack WPA-PSK.","url":"https://www.kali.org/tools/cowpatty/","site":true},{"name":"crackle","cat":"wireless","desc":"Crack BLE pairing.","url":"https://www.kali.org/tools/crackle/","site":true},{"name":"crackmapexec","cat":"network","desc":"Swiss-army knife jaringan (lama).","url":"https://www.kali.org/tools/crackmapexec/","site":true},{"name":"creddump7","cat":"password","desc":"Dump kredensial Windows.","url":"https://www.kali.org/tools/creddump7/","site":true},{"name":"crlfuzz","cat":"web","desc":"Scanner CRLF injection.","url":"https://www.kali.org/tools/crlfuzz/","site":true},{"name":"crowbar","cat":"password","desc":"Brute-force (RDP, SSH, dll).","url":"https://www.kali.org/tools/crowbar/","site":true},{"name":"crunch","cat":"password","desc":"Generator wordlist.","url":"https://www.kali.org/tools/crunch/","site":true},{"name":"curl","cat":"system","desc":"HTTP client.","url":"https://pkg.kali.org/pkg/curl","site":false},{"name":"cutycapt","cat":"web","desc":"Screenshot web.","url":"https://www.kali.org/tools/cutycapt/","site":true},{"name":"cymothoa","cat":"post","desc":"Inject shellcode ke proses.","url":"https://www.kali.org/tools/cymothoa/","site":true},{"name":"darkstat","cat":"network","desc":"Statistik jaringan.","url":"https://www.kali.org/tools/darkstat/","site":true},{"name":"davtest","cat":"web","desc":"Test WebDAV.","url":"https://www.kali.org/tools/davtest/","site":true},{"name":"dbd","cat":"c2","desc":"Backdoor.","url":"https://www.kali.org/tools/dbd/","site":true},{"name":"dc3dd","cat":"forensics","desc":"dd forensik (versi lain).","url":"https://www.kali.org/tools/dc3dd/","site":true},{"name":"dcfldd","cat":"forensics","desc":"dd forensik.","url":"https://www.kali.org/tools/dcfldd/","site":true},{"name":"ddrescue","cat":"forensics","desc":"Recovery & proteksi data pada disk.","url":"https://www.kali.org/tools/ddrescue/","site":true},{"name":"default-mysql-client","cat":"database","desc":"Klien MySQL.","url":"https://pkg.kali.org/pkg/default-mysql-client","site":false},{"name":"defectdojo","cat":"lab","desc":"Defect tracking.","url":"https://www.kali.org/tools/defectdojo/","site":true},{"name":"dex2jar","cat":"exploit","desc":"Konversi .dex Android ke .class Java.","url":"https://www.kali.org/tools/dex2jar/","site":true},{"name":"dhcpig","cat":"vuln","desc":"Flood DHCP & validasi hardening jaringan.","url":"https://www.kali.org/tools/dhcpig/","site":true},{"name":"dirb","cat":"web","desc":"Brute-force direktori & file web.","url":"https://www.kali.org/tools/dirb/","site":true},{"name":"dirbuster","cat":"web","desc":"GUI brute-force direktori.","url":"https://www.kali.org/tools/dirbuster/","site":true},{"name":"dirsearch","cat":"web","desc":"Brute-force direktori & file cepat.","url":"https://www.kali.org/tools/dirsearch/","site":true},{"name":"dmitry","cat":"recon","desc":"Deepmagic Information Gathering Tool.","url":"https://www.kali.org/tools/dmitry/","site":true},{"name":"dns2tcp","cat":"c2","desc":"Tunnel TCP via DNS (server & klien).","url":"https://www.kali.org/tools/dns2tcp/","site":true},{"name":"dnscat2","cat":"c2","desc":"Tunnel C2 via DNS.","url":"https://www.kali.org/tools/dnscat2/","site":true},{"name":"dnschef","cat":"post","desc":"DNS proxy palsu.","url":"https://www.kali.org/tools/dnschef/","site":true},{"name":"dnsenum","cat":"recon","desc":"Enumerasi DNS, subdomain, zone transfer.","url":"https://www.kali.org/tools/dnsenum/","site":true},{"name":"dnsmap","cat":"recon","desc":"Brute-force subdomain DNS.","url":"https://www.kali.org/tools/dnsmap/","site":true},{"name":"dnsrecon","cat":"recon","desc":"DNS enumeration & reconnaissance.","url":"https://www.kali.org/tools/dnsrecon/","site":true},{"name":"dnstracer","cat":"recon","desc":"Telusuri query DNS ke sumbernya.","url":"https://www.kali.org/tools/dnstracer/","site":true},{"name":"dnswalk","cat":"recon","desc":"Cek informasi DNS zone via nameserver.","url":"https://www.kali.org/tools/dnswalk/","site":true},{"name":"donut-shellcode","cat":"exploit","desc":"Generator shellcode position-independent.","url":"https://www.kali.org/tools/donut-shellcode/","site":true},{"name":"dradis","cat":"report","desc":"Kolaborasi reporting.","url":"https://www.kali.org/tools/dradis/","site":true},{"name":"driftnet","cat":"network","desc":"Sniff gambar dari jaringan.","url":"https://www.kali.org/tools/driftnet/","site":true},{"name":"dsniff","cat":"network","desc":"Kumpulan tool sniffing.","url":"https://www.kali.org/tools/dsniff/","site":true},{"name":"dvwa","cat":"lab","desc":"Damn Vulnerable Web App.","url":"https://www.kali.org/tools/dvwa/","site":true},{"name":"eapmd5pass","cat":"wireless","desc":"Crack EAP-MD5.","url":"https://www.kali.org/tools/eapmd5pass/","site":true},{"name":"edb-debugger","cat":"exploit","desc":"Debugger x86/x86-64 lintas platform.","url":"https://www.kali.org/tools/edb-debugger/","site":true},{"name":"email2phonenumber","cat":"recon","desc":"Cari nomor dari email.","url":"https://www.kali.org/tools/email2phonenumber/","site":true},{"name":"emailharvester","cat":"recon","desc":"Harvest email dari domain.","url":"https://www.kali.org/tools/emailharvester/","site":true},{"name":"enum4linux","cat":"recon","desc":"Enumerasi SMB/Windows.","url":"https://www.kali.org/tools/enum4linux/","site":true},{"name":"enum4linux-ng","cat":"network","desc":"Enumerasi SMB (versi baru).","url":"https://www.kali.org/tools/enum4linux-ng/","site":true},{"name":"enumiax","cat":"voip","desc":"Enumerasi IAX.","url":"https://www.kali.org/tools/enumiax/","site":true},{"name":"ettercap","cat":"network","desc":"MITM & sniffing.","url":"https://www.kali.org/tools/ettercap/","site":true},{"name":"evil-winrm","cat":"post","desc":"WinRM shell.","url":"https://www.kali.org/tools/evil-winrm/","site":true},{"name":"evil-winrm-py","cat":"post","desc":"WinRM shell (Python).","url":"https://www.kali.org/tools/evil-winrm-py/","site":true},{"name":"evilginx2","cat":"exploit","desc":"Framework man-in-the-middle untuk phishing.","url":"https://www.kali.org/tools/evilginx2/","site":true},{"name":"exe2hexbat","cat":"post","desc":"Konversi EXE ke BAT.","url":"https://www.kali.org/tools/exe2hexbat/","site":true},{"name":"exploitdb","cat":"exploit","desc":"Arsip Exploit Database yang bisa dicari.","url":"https://www.kali.org/tools/exploitdb/","site":true},{"name":"exploitdb-papers","cat":"exploit","desc":"Paper Exploit-DB.","url":"https://www.kali.org/tools/exploitdb-papers/","site":true},{"name":"ext3grep","cat":"forensics","desc":"Recover ext3.","url":"https://www.kali.org/tools/ext3grep/","site":true},{"name":"ext4magic","cat":"forensics","desc":"Recover ext4.","url":"https://www.kali.org/tools/ext4magic/","site":true},{"name":"extundelete","cat":"forensics","desc":"Recover ext.","url":"https://www.kali.org/tools/extundelete/","site":true},{"name":"eyewitness","cat":"report","desc":"Screenshot web massal.","url":"https://www.kali.org/tools/eyewitness/","site":true},{"name":"fcrackzip","cat":"password","desc":"Crack password ZIP.","url":"https://www.kali.org/tools/fcrackzip/","site":true},{"name":"fern-wifi-cracker","cat":"wireless","desc":"GUI WiFi cracker.","url":"https://www.kali.org/tools/fern-wifi-cracker/","site":true},{"name":"feroxbuster","cat":"web","desc":"Brute-force direktori rekursif.","url":"https://www.kali.org/tools/feroxbuster/","site":true},{"name":"ferret-sidejack","cat":"network","desc":"Monitor & ekstrak data dari lalu lintas jaringan.","url":"https://www.kali.org/tools/ferret-sidejack/","site":true},{"name":"ffuf","cat":"web","desc":"Fuzzer web cepat.","url":"https://www.kali.org/tools/ffuf/","site":true},{"name":"fierce","cat":"recon","desc":"DNS recon.","url":"https://www.kali.org/tools/fierce/","site":true},{"name":"fiked","cat":"network","desc":"Tool serangan VPN Cisco (IPsec/IKE).","url":"https://www.kali.org/tools/fiked/","site":true},{"name":"finalrecon","cat":"web","desc":"Recon web otomatis.","url":"https://www.kali.org/tools/finalrecon/","site":true},{"name":"findomain","cat":"recon","desc":"Temukan domain & subdomain dengan cepat.","url":"https://www.kali.org/tools/findomain/","site":true},{"name":"firewalk","cat":"recon","desc":"Pemetaan firewall.","url":"https://www.kali.org/tools/firewalk/","site":true},{"name":"fluxion","cat":"network","desc":"Suite audit keamanan & rekayasa sosial WiFi.","url":"https://www.kali.org/tools/fluxion/","site":true},{"name":"foremost","cat":"forensics","desc":"Recover file.","url":"https://www.kali.org/tools/foremost/","site":true},{"name":"fping","cat":"recon","desc":"Ping banyak host.","url":"https://www.kali.org/tools/fping/","site":true},{"name":"fragrouter","cat":"recon","desc":"Fragmentasi paket.","url":"https://www.kali.org/tools/fragrouter/","site":true},{"name":"freeradius","cat":"wireless","desc":"RADIUS server.","url":"https://www.kali.org/tools/freeradius/","site":true},{"name":"freerdp3","cat":"post","desc":"Klien RDP untuk Windows Terminal Services.","url":"https://www.kali.org/tools/freerdp3/","site":true},{"name":"ftester","cat":"web","desc":"Uji firewall dan IDS.","url":"https://www.kali.org/tools/ftester/","site":true},{"name":"g++","cat":"system","desc":"Compiler C++.","url":"https://pkg.kali.org/pkg/g++","site":false},{"name":"galleta","cat":"forensics","desc":"Analisis cookie IE.","url":"https://www.kali.org/tools/galleta/","site":true},{"name":"gcc","cat":"system","desc":"Compiler C.","url":"https://pkg.kali.org/pkg/gcc","site":false},{"name":"gdb","cat":"forensics","desc":"GNU debugger.","url":"https://www.kali.org/tools/gdb/","site":true},{"name":"gef","cat":"exploit","desc":"GDB Enhanced Features.","url":"https://www.kali.org/tools/gef/","site":true},{"name":"gemini-cli","cat":"system","desc":"Gemini CLI.","url":"https://www.kali.org/tools/gemini-cli/","site":true},{"name":"ghidra","cat":"forensics","desc":"Reverse engineering suite.","url":"https://www.kali.org/tools/ghidra/","site":true},{"name":"git","cat":"system","desc":"Version control.","url":"https://pkg.kali.org/pkg/git","site":false},{"name":"gitxray","cat":"password","desc":"Pindai repositori GitHub untuk kumpulkan data.","url":"https://www.kali.org/tools/gitxray/","site":true},{"name":"gnuradio","cat":"wireless","desc":"SDR toolkit.","url":"https://www.kali.org/tools/gnuradio/","site":true},{"name":"gobuster","cat":"web","desc":"Brute-force direktori, DNS, vhost.","url":"https://www.kali.org/tools/gobuster/","site":true},{"name":"goldeneye","cat":"exploit","desc":"Tool uji HTTP DoS.","url":"https://www.kali.org/tools/goldeneye/","site":true},{"name":"gophish","cat":"lab","desc":"Phishing simulation.","url":"https://www.kali.org/tools/gophish/","site":true},{"name":"goshs","cat":"post","desc":"SimpleHTTPServer versi Go.","url":"https://www.kali.org/tools/goshs/","site":true},{"name":"gospider","cat":"web","desc":"Crawler web cepat.","url":"https://www.kali.org/tools/gospider/","site":true},{"name":"gqrx-sdr","cat":"wireless","desc":"Receiver software defined radio (SDR).","url":"https://www.kali.org/tools/gqrx-sdr/","site":true},{"name":"grokevt","cat":"forensics","desc":"Script pembaca event log Windows.","url":"https://www.kali.org/tools/grokevt/","site":true},{"name":"guymager","cat":"forensics","desc":"Imaging disk forensik.","url":"https://www.kali.org/tools/guymager/","site":true},{"name":"gvm","cat":"vuln","desc":"Greenbone Vulnerability Management.","url":"https://www.kali.org/tools/gvm/","site":true},{"name":"hackrf","cat":"wireless","desc":"Utilitas perangkat SDR HackRF.","url":"https://www.kali.org/tools/hackrf/","site":true},{"name":"hamster-sidejack","cat":"network","desc":"Tool sidejacking (pembajakan sesi).","url":"https://www.kali.org/tools/hamster-sidejack/","site":true},{"name":"hash-identifier","cat":"password","desc":"Identifikasi hash.","url":"https://www.kali.org/tools/hash-identifier/","site":true},{"name":"hashcat","cat":"password","desc":"Password cracker GPU.","url":"https://www.kali.org/tools/hashcat/","site":true},{"name":"hashdeep","cat":"forensics","desc":"Hash & audit file.","url":"https://www.kali.org/tools/hashdeep/","site":true},{"name":"hashid","cat":"password","desc":"Identifikasi tipe hash.","url":"https://www.kali.org/tools/hashid/","site":true},{"name":"havoc","cat":"c2","desc":"C2 framework modern.","url":"https://www.kali.org/tools/havoc/","site":true},{"name":"heartleech","cat":"post","desc":"Deteksi sistem yang rentan Heartbleed (OpenSSL).","url":"https://www.kali.org/tools/heartleech/","site":true},{"name":"hexinject","cat":"network","desc":"Inject paket raw.","url":"https://www.kali.org/tools/hexinject/","site":true},{"name":"hexstrike-ai","cat":"system","desc":"Platform otomasi keamanan siber berbasis AI (MCP).","url":"https://www.kali.org/tools/hexstrike-ai/","site":true},{"name":"hexwalk","cat":"forensics","desc":"Hex editor.","url":"https://www.kali.org/tools/hexwalk/","site":true},{"name":"hoaxshell","cat":"c2","desc":"Shell PowerShell.","url":"https://www.kali.org/tools/hoaxshell/","site":true},{"name":"hping3","cat":"recon","desc":"Pengirim paket TCP/IP kustom.","url":"https://www.kali.org/tools/hping3/","site":true},{"name":"htop","cat":"system","desc":"Monitor proses.","url":"https://pkg.kali.org/pkg/htop","site":false},{"name":"httrack","cat":"web","desc":"Salin website ke komputer (offline browser).","url":"https://www.kali.org/tools/httrack/","site":true},{"name":"hydra","cat":"password","desc":"Brute-force login (banyak protokol).","url":"https://www.kali.org/tools/hydra/","site":true},{"name":"iaxflood","cat":"voip","desc":"Flood VoIP (protokol IAX).","url":"https://www.kali.org/tools/iaxflood/","site":true},{"name":"ike-scan","cat":"recon","desc":"Scan IPsec VPN.","url":"https://www.kali.org/tools/ike-scan/","site":true},{"name":"impacket-scripts","cat":"forensics","desc":"Kumpulan script Impacket.","url":"https://www.kali.org/tools/impacket-scripts/","site":true},{"name":"instaloader","cat":"recon","desc":"Download konten Instagram.","url":"https://www.kali.org/tools/instaloader/","site":true},{"name":"intrace","cat":"recon","desc":"Traceroute pada koneksi TCP yang sudah ada.","url":"https://www.kali.org/tools/intrace/","site":true},{"name":"inviteflood","cat":"voip","desc":"Flood pesan SIP/SDP INVITE via UDP.","url":"https://www.kali.org/tools/inviteflood/","site":true},{"name":"iodine","cat":"c2","desc":"Tunnel IP via DNS.","url":"https://www.kali.org/tools/iodine/","site":true},{"name":"irpas","cat":"recon","desc":"Suite serangan protokol routing jaringan.","url":"https://www.kali.org/tools/irpas/","site":true},{"name":"isr-evilgrade","cat":"network","desc":"Framework Evilgrade (spoofing update).","url":"https://www.kali.org/tools/isr-evilgrade/","site":true},{"name":"jadx","cat":"exploit","desc":"Dekompiler Dex ke Java.","url":"https://www.kali.org/tools/jadx/","site":true},{"name":"javasnoop","cat":"exploit","desc":"Instrumentasi Java.","url":"https://www.kali.org/tools/javasnoop/","site":true},{"name":"jboss-autopwn","cat":"web","desc":"Script JBoss untuk mendapat remote shell.","url":"https://www.kali.org/tools/jboss-autopwn/","site":true},{"name":"jd-gui","cat":"exploit","desc":"Decompile Java.","url":"https://www.kali.org/tools/jd-gui/","site":true},{"name":"john","cat":"password","desc":"John the Ripper.","url":"https://www.kali.org/tools/john/","site":true},{"name":"johnny","cat":"password","desc":"GUI untuk John.","url":"https://www.kali.org/tools/johnny/","site":true},{"name":"joomscan","cat":"web","desc":"Joomla vulnerability scanner.","url":"https://www.kali.org/tools/joomscan/","site":true},{"name":"jq","cat":"system","desc":"JSON processor.","url":"https://pkg.kali.org/pkg/jq","site":false},{"name":"jsql","cat":"exploit","desc":"SQL injection (Java).","url":"https://www.kali.org/tools/jsql/","site":true},{"name":"juice-shop","cat":"lab","desc":"OWASP Juice Shop (lab).","url":"https://www.kali.org/tools/juice-shop/","site":true},{"name":"kali-tweaks","cat":"system","desc":"Konfigurasi Kali.","url":"https://www.kali.org/tools/kali-tweaks/","site":true},{"name":"kerberoast","cat":"ad","desc":"Kerberoasting.","url":"https://www.kali.org/tools/kerberoast/","site":true},{"name":"kismet","cat":"wireless","desc":"Deteksi & sniffing wireless.","url":"https://www.kali.org/tools/kismet/","site":true},{"name":"koadic","cat":"c2","desc":"C2 framework.","url":"https://www.kali.org/tools/koadic/","site":true},{"name":"krbrelayx","cat":"ad","desc":"Kerberos relay.","url":"https://www.kali.org/tools/krbrelayx/","site":true},{"name":"laudanum","cat":"post","desc":"Web shell.","url":"https://www.kali.org/tools/laudanum/","site":true},{"name":"lbd","cat":"web","desc":"Load balancer detector.","url":"https://www.kali.org/tools/lbd/","site":true},{"name":"ldeep","cat":"ad","desc":"LDAP enumeration.","url":"https://www.kali.org/tools/ldeep/","site":true},{"name":"legba","cat":"password","desc":"Brute-force multi-protocol.","url":"https://www.kali.org/tools/legba/","site":true},{"name":"legion","cat":"recon","desc":"Framework recon otomatis.","url":"https://www.kali.org/tools/legion/","site":true},{"name":"libewf","cat":"forensics","desc":"Library Expert Witness Compression Format (EWF).","url":"https://www.kali.org/tools/libewf/","site":true},{"name":"libfreefare","cat":"password","desc":"Library NFC untuk kartu MIFARE.","url":"https://www.kali.org/tools/libfreefare/","site":true},{"name":"libnfc","cat":"password","desc":"Library NFC (Near Field Communication).","url":"https://www.kali.org/tools/libnfc/","site":true},{"name":"libpst","cat":"forensics","desc":"Library & tool pembaca file PST Outlook.","url":"https://www.kali.org/tools/libpst/","site":true},{"name":"ligolo-mp","cat":"c2","desc":"Solusi pivoting multiplayer (tunnel jaringan).","url":"https://www.kali.org/tools/ligolo-mp/","site":true},{"name":"ligolo-ng","cat":"c2","desc":"Tunnel jaringan via TUN.","url":"https://www.kali.org/tools/ligolo-ng/","site":true},{"name":"ligolo-ng-common-binaries","cat":"c2","desc":"Binary siap pakai untuk tunnel ligolo-ng.","url":"https://www.kali.org/tools/ligolo-ng-common-binaries/","site":true},{"name":"linkedin2username","cat":"recon","desc":"Generate username dari LinkedIn.","url":"https://www.kali.org/tools/linkedin2username/","site":true},{"name":"llvm-defaults","cat":"exploit","desc":"Meta-package toolchain compiler LLVM.","url":"https://www.kali.org/tools/llvm-defaults/","site":true},{"name":"lynis","cat":"vuln","desc":"Audit keamanan sistem.","url":"https://www.kali.org/tools/lynis/","site":true},{"name":"macchanger","cat":"wireless","desc":"Ubah MAC address.","url":"https://www.kali.org/tools/macchanger/","site":true},{"name":"magicrescue","cat":"forensics","desc":"Recover file.","url":"https://www.kali.org/tools/magicrescue/","site":true},{"name":"maltego","cat":"report","desc":"OSINT & link analysis.","url":"https://www.kali.org/tools/maltego/","site":true},{"name":"masscan","cat":"network","desc":"Scanner port berkecepatan tinggi.","url":"https://www.kali.org/tools/masscan/","site":true},{"name":"massdns","cat":"recon","desc":"DNS resolver berkecepatan tinggi.","url":"https://www.kali.org/tools/massdns/","site":true},{"name":"mdbtools","cat":"database","desc":"Tool database JET / MS Access (MDB).","url":"https://www.kali.org/tools/mdbtools/","site":true},{"name":"mdk3","cat":"wireless","desc":"Tool serangan WiFi IEEE 802.11.","url":"https://www.kali.org/tools/mdk3/","site":true},{"name":"medusa","cat":"password","desc":"Brute-force login paralel.","url":"https://www.kali.org/tools/medusa/","site":true},{"name":"metagoofil","cat":"report","desc":"Ekstrak metadata dari dokumen publik.","url":"https://www.kali.org/tools/metagoofil/","site":true},{"name":"metasploit-framework","cat":"exploit","desc":"Framework eksploitasi.","url":"https://www.kali.org/tools/metasploit-framework/","site":true},{"name":"mfcuk","cat":"password","desc":"Toolkit universal MiFare Classic.","url":"https://www.kali.org/tools/mfcuk/","site":true},{"name":"mfoc","cat":"password","desc":"Cracker offline MIFARE Classic.","url":"https://www.kali.org/tools/mfoc/","site":true},{"name":"mfterm","cat":"password","desc":"Terminal untuk tag Mifare Classic 1-4K.","url":"https://www.kali.org/tools/mfterm/","site":true},{"name":"mimikatz","cat":"post","desc":"Ekstrak kredensial Windows.","url":"https://www.kali.org/tools/mimikatz/","site":true},{"name":"minicom","cat":"system","desc":"Program komunikasi serial (menu-driven).","url":"https://www.kali.org/tools/minicom/","site":true},{"name":"miredo","cat":"c2","desc":"Teredo tunnel.","url":"https://www.kali.org/tools/miredo/","site":true},{"name":"missidentify","cat":"forensics","desc":"Identifikasi file.","url":"https://www.kali.org/tools/missidentify/","site":true},{"name":"mitm6","cat":"network","desc":"Serangan IPv4 via IPv6 (DNS spoofing).","url":"https://www.kali.org/tools/mitm6/","site":true},{"name":"mitmproxy","cat":"network","desc":"Proxy HTTP man-in-the-middle dengan SSL.","url":"https://www.kali.org/tools/mitmproxy/","site":true},{"name":"msfpc","cat":"exploit","desc":"Payload generator.","url":"https://www.kali.org/tools/msfpc/","site":true},{"name":"msitools","cat":"exploit","desc":"Tool manipulasi file Windows Installer (MSI).","url":"https://www.kali.org/tools/msitools/","site":true},{"name":"mxcheck","cat":"network","desc":"Info & scanner keamanan server email.","url":"https://www.kali.org/tools/mxcheck/","site":true},{"name":"myrescue","cat":"forensics","desc":"Recover disk.","url":"https://www.kali.org/tools/myrescue/","site":true},{"name":"nano","cat":"system","desc":"Editor teks.","url":"https://pkg.kali.org/pkg/nano","site":false},{"name":"nbtscan","cat":"recon","desc":"Scan informasi NetBIOS di jaringan.","url":"https://www.kali.org/tools/nbtscan/","site":true},{"name":"ncrack","cat":"password","desc":"Brute-force autentikasi jaringan.","url":"https://www.kali.org/tools/ncrack/","site":true},{"name":"netdiscover","cat":"recon","desc":"Scan host jaringan lokal.","url":"https://www.kali.org/tools/netdiscover/","site":true},{"name":"netexec","cat":"network","desc":"Swiss-army knife jaringan.","url":"https://www.kali.org/tools/netexec/","site":true},{"name":"netmask","cat":"recon","desc":"Kalkulasi netmask.","url":"https://www.kali.org/tools/netmask/","site":true},{"name":"netsniff-ng","cat":"network","desc":"Toolkit jaringan.","url":"https://www.kali.org/tools/netsniff-ng/","site":true},{"name":"nikto","cat":"web","desc":"Web server scanner.","url":"https://www.kali.org/tools/nikto/","site":true},{"name":"nishang","cat":"post","desc":"PowerShell offensive.","url":"https://www.kali.org/tools/nishang/","site":true},{"name":"nmap","cat":"recon","desc":"Network mapper — scan port, deteksi service, OS fingerprint.","url":"https://www.kali.org/tools/nmap/","site":true},{"name":"nuclei","cat":"web","desc":"Scanner vuln berbasis template.","url":"https://www.kali.org/tools/nuclei/","site":true},{"name":"obsidian","cat":"report","desc":"Catatan markdown.","url":"https://www.kali.org/tools/obsidian/","site":true},{"name":"ohrwurm","cat":"voip","desc":"SIP fuzzer.","url":"https://www.kali.org/tools/ohrwurm/","site":true},{"name":"oletools","cat":"exploit","desc":"Analisis file OLE2 & dokumen MS Office.","url":"https://www.kali.org/tools/oletools/","site":true},{"name":"ollydbg","cat":"exploit","desc":"Debugger Windows.","url":"https://www.kali.org/tools/ollydbg/","site":true},{"name":"onesixtyone","cat":"password","desc":"SNMP scanner.","url":"https://www.kali.org/tools/onesixtyone/","site":true},{"name":"ophcrack","cat":"password","desc":"Crack password Windows.","url":"https://www.kali.org/tools/ophcrack/","site":true},{"name":"oscanner","cat":"database","desc":"Oracle scanner.","url":"https://www.kali.org/tools/oscanner/","site":true},{"name":"outguess","cat":"post","desc":"Steganografi.","url":"https://www.kali.org/tools/outguess/","site":true},{"name":"owasp-mantra-ff","cat":"web","desc":"Framework uji keamanan web berbasis Firefox.","url":"https://www.kali.org/tools/owasp-mantra-ff/","site":true},{"name":"p0f","cat":"recon","desc":"Fingerprint OS via paket.","url":"https://www.kali.org/tools/p0f/","site":true},{"name":"pack","cat":"password","desc":"Kit analisis & cracking password.","url":"https://www.kali.org/tools/pack/","site":true},{"name":"padbuster","cat":"web","desc":"Padding oracle attack.","url":"https://www.kali.org/tools/padbuster/","site":true},{"name":"paros","cat":"web","desc":"Proxy pengujian aplikasi web.","url":"https://www.kali.org/tools/paros/","site":true},{"name":"parsero","cat":"web","desc":"Robots.txt parser.","url":"https://www.kali.org/tools/parsero/","site":true},{"name":"pasco","cat":"forensics","desc":"Analisis IE cache.","url":"https://www.kali.org/tools/pasco/","site":true},{"name":"passing-the-hash","cat":"password","desc":"Pass-the-Hash toolkit.","url":"https://www.kali.org/tools/passing-the-hash/","site":true},{"name":"patator","cat":"password","desc":"Brute-force multi-protocol.","url":"https://www.kali.org/tools/patator/","site":true},{"name":"pdf-parser","cat":"forensics","desc":"Parse PDF.","url":"https://www.kali.org/tools/pdf-parser/","site":true},{"name":"pdfid","cat":"forensics","desc":"Analisis PDF.","url":"https://www.kali.org/tools/pdfid/","site":true},{"name":"peass-ng","cat":"post","desc":"Suite script privilege escalation (linPEAS/winPEAS).","url":"https://www.kali.org/tools/peass-ng/","site":true},{"name":"penelope","cat":"c2","desc":"Shell handler.","url":"https://www.kali.org/tools/penelope/","site":true},{"name":"pev","cat":"forensics","desc":"Library & tool analisis file PE (Portable Executable).","url":"https://www.kali.org/tools/pev/","site":true},{"name":"photon","cat":"recon","desc":"Crawler OSINT untuk URL, email, dll.","url":"https://www.kali.org/tools/photon/","site":true},{"name":"phpggc","cat":"post","desc":"PHP gadget chain.","url":"https://www.kali.org/tools/phpggc/","site":true},{"name":"pipal","cat":"report","desc":"Analisis password.","url":"https://www.kali.org/tools/pipal/","site":true},{"name":"pixiewps","cat":"wireless","desc":"WPS pixie dust.","url":"https://www.kali.org/tools/pixiewps/","site":true},{"name":"pompem","cat":"exploit","desc":"Cari exploit.","url":"https://www.kali.org/tools/pompem/","site":true},{"name":"portspoof","cat":"lab","desc":"Port spoofing.","url":"https://www.kali.org/tools/portspoof/","site":true},{"name":"powercat","cat":"c2","desc":"Netcat PowerShell.","url":"https://www.kali.org/tools/powercat/","site":true},{"name":"powershell","cat":"system","desc":"Platform otomasi & konfigurasi PowerShell.","url":"https://www.kali.org/tools/powershell/","site":true},{"name":"powershell-empire","cat":"c2","desc":"C2 framework.","url":"https://www.kali.org/tools/powershell-empire/","site":true},{"name":"powersploit","cat":"post","desc":"PowerShell post-exploit.","url":"https://www.kali.org/tools/powersploit/","site":true},{"name":"protos-sip","cat":"voip","desc":"Fuzzer SIP.","url":"https://www.kali.org/tools/protos-sip/","site":true},{"name":"proxychains-ng","cat":"c2","desc":"Redirect koneksi via proxy SOCKS/HTTP.","url":"https://www.kali.org/tools/proxychains-ng/","site":true},{"name":"proxytunnel","cat":"c2","desc":"Tunnel via HTTP proxy.","url":"https://www.kali.org/tools/proxytunnel/","site":true},{"name":"pspy","cat":"network","desc":"Monitor proses Linux tanpa root.","url":"https://www.kali.org/tools/pspy/","site":true},{"name":"ptunnel","cat":"c2","desc":"Tunnel via ICMP.","url":"https://www.kali.org/tools/ptunnel/","site":true},{"name":"pwnat","cat":"c2","desc":"NAT traversal.","url":"https://www.kali.org/tools/pwnat/","site":true},{"name":"pyinstaller","cat":"exploit","desc":"Package Python ke binary.","url":"https://www.kali.org/tools/pyinstaller/","site":true},{"name":"python-faraday","cat":"system","desc":"IDE penetration test kolaboratif.","url":"https://www.kali.org/tools/python-faraday/","site":true},{"name":"python3","cat":"system","desc":"Python 3.","url":"https://pkg.kali.org/pkg/python3","site":false},{"name":"python3-pip","cat":"system","desc":"Package manager Python.","url":"https://pkg.kali.org/pkg/python3-pip","site":false},{"name":"radare2","cat":"exploit","desc":"Reverse engineering framework.","url":"https://www.kali.org/tools/radare2/","site":true},{"name":"rainbowcrack","cat":"password","desc":"Cracker password rainbow table.","url":"https://www.kali.org/tools/rainbowcrack/","site":true},{"name":"raven","cat":"post","desc":"Ekstensi modul http.server Python.","url":"https://www.kali.org/tools/raven/","site":true},{"name":"rcracki-mt","cat":"password","desc":"Rainbow table cracker (hybrid & indexed).","url":"https://www.kali.org/tools/rcracki-mt/","site":true},{"name":"rdesktop","cat":"post","desc":"RDP client.","url":"https://www.kali.org/tools/rdesktop/","site":true},{"name":"reaver","cat":"wireless","desc":"Serangan WPS.","url":"https://www.kali.org/tools/reaver/","site":true},{"name":"rebind","cat":"network","desc":"Tool DNS rebinding.","url":"https://www.kali.org/tools/rebind/","site":true},{"name":"recon-ng","cat":"recon","desc":"Framework reconnaissance web (Python).","url":"https://www.kali.org/tools/recon-ng/","site":true},{"name":"recordmydesktop","cat":"report","desc":"Rekam layar.","url":"https://www.kali.org/tools/recordmydesktop/","site":true},{"name":"recoverdm","cat":"forensics","desc":"Recover disk.","url":"https://www.kali.org/tools/recoverdm/","site":true},{"name":"recoverjpeg","cat":"forensics","desc":"Recover JPEG.","url":"https://www.kali.org/tools/recoverjpeg/","site":true},{"name":"redeye","cat":"report","desc":"Reporting.","url":"https://www.kali.org/tools/redeye/","site":true},{"name":"redfang","cat":"wireless","desc":"Temukan perangkat Bluetooth non-discoverable.","url":"https://www.kali.org/tools/redfang/","site":true},{"name":"reglookup","cat":"forensics","desc":"Baca registry.","url":"https://www.kali.org/tools/reglookup/","site":true},{"name":"regripper","cat":"post","desc":"Rip registry.","url":"https://www.kali.org/tools/regripper/","site":true},{"name":"responder","cat":"network","desc":"LLMNR/NBT-NS poisoner.","url":"https://www.kali.org/tools/responder/","site":true},{"name":"rfcat","cat":"wireless","desc":"RF toolkit.","url":"https://www.kali.org/tools/rfcat/","site":true},{"name":"rifiuti","cat":"forensics","desc":"Baca recycle bin.","url":"https://www.kali.org/tools/rifiuti/","site":true},{"name":"rifiuti2","cat":"forensics","desc":"Baca recycle bin (v2).","url":"https://www.kali.org/tools/rifiuti2/","site":true},{"name":"rizin","cat":"exploit","desc":"Reverse engineering framework.","url":"https://www.kali.org/tools/rizin/","site":true},{"name":"rizin-cutter","cat":"exploit","desc":"Platform reverse engineering berbasis rizin (GUI).","url":"https://www.kali.org/tools/rizin-cutter/","site":true},{"name":"rkhunter","cat":"forensics","desc":"Rootkit hunter.","url":"https://www.kali.org/tools/rkhunter/","site":true},{"name":"rsmangler","cat":"password","desc":"Mangle wordlist.","url":"https://www.kali.org/tools/rsmangler/","site":true},{"name":"rtpbreak","cat":"voip","desc":"Analisis RTP.","url":"https://www.kali.org/tools/rtpbreak/","site":true},{"name":"rtpflood","cat":"voip","desc":"Flood perangkat RTP.","url":"https://www.kali.org/tools/rtpflood/","site":true},{"name":"rtpinsertsound","cat":"voip","desc":"Inject suara RTP.","url":"https://www.kali.org/tools/rtpinsertsound/","site":true},{"name":"rtpmixsound","cat":"voip","desc":"Mix suara RTP.","url":"https://www.kali.org/tools/rtpmixsound/","site":true},{"name":"rubeus","cat":"post","desc":"Toolkit Kerberos.","url":"https://www.kali.org/tools/rubeus/","site":true},{"name":"safecopy","cat":"forensics","desc":"Recover data.","url":"https://www.kali.org/tools/safecopy/","site":true},{"name":"samba","cat":"network","desc":"Server file/print/login SMB/CIFS untuk Unix.","url":"https://www.kali.org/tools/samba/","site":true},{"name":"samdump2","cat":"password","desc":"Dump SAM.","url":"https://www.kali.org/tools/samdump2/","site":true},{"name":"sara","cat":"network","desc":"Security assessment.","url":"https://www.kali.org/tools/sara/","site":true},{"name":"sbd","cat":"c2","desc":"Netcat encrypted.","url":"https://www.kali.org/tools/sbd/","site":true},{"name":"scalpel","cat":"forensics","desc":"Carving file.","url":"https://www.kali.org/tools/scalpel/","site":true},{"name":"scapy","cat":"network","desc":"Manipulasi paket (Python).","url":"https://www.kali.org/tools/scapy/","site":true},{"name":"screen","cat":"system","desc":"Terminal multiplexer.","url":"https://pkg.kali.org/pkg/screen","site":false},{"name":"scrounge-ntfs","cat":"forensics","desc":"Recover NTFS.","url":"https://www.kali.org/tools/scrounge-ntfs/","site":true},{"name":"sctpscan","cat":"vuln","desc":"Scan SCTP.","url":"https://www.kali.org/tools/sctpscan/","site":true},{"name":"seclists","cat":"password","desc":"Kumpulan wordlist & payload.","url":"https://www.kali.org/tools/seclists/","site":true},{"name":"set","cat":"exploit","desc":"Social-Engineer Toolkit.","url":"https://www.kali.org/tools/set/","site":true},{"name":"sfuzz","cat":"exploit","desc":"Fuzzer.","url":"https://www.kali.org/tools/sfuzz/","site":true},{"name":"sharphound","cat":"ad","desc":"BloodHound collector (C#).","url":"https://www.kali.org/tools/sharphound/","site":true},{"name":"shell-gpt","cat":"system","desc":"GPT di terminal.","url":"https://www.kali.org/tools/shell-gpt/","site":true},{"name":"shellnoob","cat":"exploit","desc":"Shellcode helper.","url":"https://www.kali.org/tools/shellnoob/","site":true},{"name":"shellter","cat":"post","desc":"Shellcode injector.","url":"https://www.kali.org/tools/shellter/","site":true},{"name":"sherlock","cat":"recon","desc":"Cari username di banyak platform.","url":"https://www.kali.org/tools/sherlock/","site":true},{"name":"sickle-pdk","cat":"exploit","desc":"Shellcode toolkit.","url":"https://www.kali.org/tools/sickle-pdk/","site":true},{"name":"sidguesser","cat":"database","desc":"Tebak SID database Oracle.","url":"https://www.kali.org/tools/sidguesser/","site":true},{"name":"siege","cat":"web","desc":"Uji regresi & benchmarking HTTP.","url":"https://www.kali.org/tools/siege/","site":true},{"name":"siparmyknife","cat":"voip","desc":"Toolkit SIP.","url":"https://www.kali.org/tools/siparmyknife/","site":true},{"name":"sipcrack","cat":"voip","desc":"Crack SIP password.","url":"https://www.kali.org/tools/sipcrack/","site":true},{"name":"sipp","cat":"voip","desc":"Traffic generator SIP.","url":"https://www.kali.org/tools/sipp/","site":true},{"name":"sippts","cat":"voip","desc":"Toolkit SIP.","url":"https://www.kali.org/tools/sippts/","site":true},{"name":"sipsak","cat":"voip","desc":"Tool SIP.","url":"https://www.kali.org/tools/sipsak/","site":true},{"name":"sipvicious","cat":"voip","desc":"Audit sistem VoIP berbasis SIP.","url":"https://www.kali.org/tools/sipvicious/","site":true},{"name":"skipfish","cat":"web","desc":"Scanner keamanan web.","url":"https://www.kali.org/tools/skipfish/","site":true},{"name":"sleuthkit","cat":"forensics","desc":"Analisis forensik volume & filesystem.","url":"https://www.kali.org/tools/sleuthkit/","site":true},{"name":"slowhttptest","cat":"web","desc":"Simulasi serangan DoS layer aplikasi.","url":"https://www.kali.org/tools/slowhttptest/","site":true},{"name":"smbmap","cat":"password","desc":"Enumerasi share SMB.","url":"https://www.kali.org/tools/smbmap/","site":true},{"name":"smtp-user-enum","cat":"recon","desc":"Tebak username layanan SMTP.","url":"https://www.kali.org/tools/smtp-user-enum/","site":true},{"name":"snapper-gui","cat":"system","desc":"GUI snapshot.","url":"https://pkg.kali.org/pkg/snapper-gui","site":false},{"name":"sniffjoke","cat":"network","desc":"Evade sniffing.","url":"https://www.kali.org/tools/sniffjoke/","site":true},{"name":"snmpcheck","cat":"recon","desc":"Enumerasi layanan SNMP.","url":"https://www.kali.org/tools/snmpcheck/","site":true},{"name":"socat","cat":"c2","desc":"Relay bidirectional.","url":"https://www.kali.org/tools/socat/","site":true},{"name":"sparrow-wifi","cat":"wireless","desc":"GUI WiFi.","url":"https://www.kali.org/tools/sparrow-wifi/","site":true},{"name":"spiderfoot","cat":"recon","desc":"OSINT automation (GUI).","url":"https://www.kali.org/tools/spiderfoot/","site":true},{"name":"spike","cat":"exploit","desc":"Fuzzer protokol jaringan.","url":"https://www.kali.org/tools/spike/","site":true},{"name":"spooftooph","cat":"wireless","desc":"Spoof Bluetooth.","url":"https://www.kali.org/tools/spooftooph/","site":true},{"name":"sqldict","cat":"database","desc":"Brute-force password SQL.","url":"https://www.kali.org/tools/sqldict/","site":true},{"name":"sqlitebrowser","cat":"database","desc":"GUI SQLite.","url":"https://www.kali.org/tools/sqlitebrowser/","site":true},{"name":"sqlmap","cat":"database","desc":"SQL injection.","url":"https://www.kali.org/tools/sqlmap/","site":true},{"name":"sqlninja","cat":"database","desc":"SQL injection (MSSQL).","url":"https://www.kali.org/tools/sqlninja/","site":true},{"name":"sqlsus","cat":"database","desc":"SQL injection toolkit.","url":"https://www.kali.org/tools/sqlsus/","site":true},{"name":"ssdeep","cat":"forensics","desc":"Fuzzy hashing (piecewise hashing rekursif).","url":"https://www.kali.org/tools/ssdeep/","site":true},{"name":"ssh","cat":"system","desc":"SSH client.","url":"https://pkg.kali.org/pkg/ssh","site":false},{"name":"sshuttle","cat":"c2","desc":"VPN over SSH.","url":"https://www.kali.org/tools/sshuttle/","site":true},{"name":"ssldump","cat":"web","desc":"Analyzer protokol SSLv3/TLS.","url":"https://www.kali.org/tools/ssldump/","site":true},{"name":"sslh","cat":"c2","desc":"Multiplexer SSL/SSH.","url":"https://www.kali.org/tools/sslh/","site":true},{"name":"sslscan","cat":"web","desc":"Scan SSL/TLS.","url":"https://www.kali.org/tools/sslscan/","site":true},{"name":"sslsniff","cat":"network","desc":"Tool man-in-the-middle SSL/TLS.","url":"https://www.kali.org/tools/sslsniff/","site":true},{"name":"sslsplit","cat":"network","desc":"Intersepsi SSL/TLS transparan.","url":"https://www.kali.org/tools/sslsplit/","site":true},{"name":"sslyze","cat":"web","desc":"Analisis SSL/TLS.","url":"https://www.kali.org/tools/sslyze/","site":true},{"name":"sstimap","cat":"web","desc":"Scanner SSTI.","url":"https://www.kali.org/tools/sstimap/","site":true},{"name":"steghide","cat":"post","desc":"Steganografi.","url":"https://www.kali.org/tools/steghide/","site":true},{"name":"stegosuite","cat":"post","desc":"Steganografi.","url":"https://www.kali.org/tools/stegosuite/","site":true},{"name":"stegsnow","cat":"post","desc":"Steganografi teks.","url":"https://www.kali.org/tools/stegsnow/","site":true},{"name":"stunnel4","cat":"c2","desc":"TLS wrapper.","url":"https://www.kali.org/tools/stunnel4/","site":true},{"name":"subfinder","cat":"recon","desc":"Subdomain discovery cepat.","url":"https://www.kali.org/tools/subfinder/","site":true},{"name":"subjack","cat":"web","desc":"Cek subdomain takeover.","url":"https://www.kali.org/tools/subjack/","site":true},{"name":"sublist3r","cat":"recon","desc":"Enumerasi subdomain via search engine.","url":"https://www.kali.org/tools/sublist3r/","site":true},{"name":"sucrack","cat":"password","desc":"Crack su password.","url":"https://www.kali.org/tools/sucrack/","site":true},{"name":"swaks","cat":"recon","desc":"Tool uji SMTP dari command line.","url":"https://www.kali.org/tools/swaks/","site":true},{"name":"t50","cat":"vuln","desc":"Packet injector multi-protokol.","url":"https://www.kali.org/tools/t50/","site":true},{"name":"tailscale","cat":"system","desc":"VPN mesh.","url":"https://www.kali.org/tools/tailscale/","site":true},{"name":"tcpdump","cat":"forensics","desc":"Capture paket jaringan.","url":"https://www.kali.org/tools/tcpdump/","site":true},{"name":"tcpflow","cat":"network","desc":"Rekonstruksi flow TCP.","url":"https://www.kali.org/tools/tcpflow/","site":true},{"name":"tcpreplay","cat":"network","desc":"Replay paket.","url":"https://www.kali.org/tools/tcpreplay/","site":true},{"name":"termineter","cat":"c2","desc":"Smart meter.","url":"https://www.kali.org/tools/termineter/","site":true},{"name":"testdisk","cat":"forensics","desc":"Recover partisi.","url":"https://www.kali.org/tools/testdisk/","site":true},{"name":"thc-ipv6","cat":"recon","desc":"Toolkit serangan IPv6.","url":"https://www.kali.org/tools/thc-ipv6/","site":true},{"name":"thc-pptp-bruter","cat":"password","desc":"Brute-force PPTP.","url":"https://www.kali.org/tools/thc-pptp-bruter/","site":true},{"name":"thc-ssl-dos","cat":"web","desc":"Stress test SSL handshake.","url":"https://www.kali.org/tools/thc-ssl-dos/","site":true},{"name":"theharvester","cat":"recon","desc":"Kumpulkan email, subdomain, host dari sumber publik.","url":"https://www.kali.org/tools/theharvester/","site":true},{"name":"thehive","cat":"lab","desc":"Incident response.","url":"https://pkg.kali.org/pkg/thehive","site":false},{"name":"tinja","cat":"web","desc":"Template injection scanner.","url":"https://www.kali.org/tools/tinja/","site":true},{"name":"tlssled","cat":"web","desc":"Cek TLS.","url":"https://www.kali.org/tools/tlssled/","site":true},{"name":"tmux","cat":"system","desc":"Terminal multiplexer.","url":"https://pkg.kali.org/pkg/tmux","site":false},{"name":"tnscmd10g","cat":"database","desc":"Oracle TNS.","url":"https://www.kali.org/tools/tnscmd10g/","site":true},{"name":"tookie-osint","cat":"recon","desc":"OSINT username.","url":"https://www.kali.org/tools/tookie-osint/","site":true},{"name":"truecrack","cat":"password","desc":"Crack TrueCrypt.","url":"https://www.kali.org/tools/truecrack/","site":true},{"name":"trufflehog","cat":"password","desc":"Cari secrets di repository git.","url":"https://www.kali.org/tools/trufflehog/","site":true},{"name":"twofi","cat":"password","desc":"Generate wordlist dari Twitter.","url":"https://www.kali.org/tools/twofi/","site":true},{"name":"ubertooth","cat":"wireless","desc":"Platform eksperimen Bluetooth 2.4 GHz.","url":"https://www.kali.org/tools/ubertooth/","site":true},{"name":"udptunnel","cat":"c2","desc":"Tunnel UDP.","url":"https://www.kali.org/tools/udptunnel/","site":true},{"name":"undbx","cat":"forensics","desc":"Recover Outlook Express.","url":"https://www.kali.org/tools/undbx/","site":true},{"name":"unhide","cat":"forensics","desc":"Temukan proses & port tersembunyi (forensik).","url":"https://www.kali.org/tools/unhide/","site":true},{"name":"unicornscan","cat":"recon","desc":"Scan port asynchronous.","url":"https://www.kali.org/tools/unicornscan/","site":true},{"name":"uniscan","cat":"web","desc":"Scanner kerentanan LFI, RFI, dan RCE.","url":"https://www.kali.org/tools/uniscan/","site":true},{"name":"unix-privesc-check","cat":"vuln","desc":"Cek privesc Unix.","url":"https://www.kali.org/tools/unix-privesc-check/","site":true},{"name":"urlcrazy","cat":"recon","desc":"Generate typo-squatting domain.","url":"https://www.kali.org/tools/urlcrazy/","site":true},{"name":"uro","cat":"web","desc":"Deduplikasi URL.","url":"https://www.kali.org/tools/uro/","site":true},{"name":"veil","cat":"exploit","desc":"Payload generator.","url":"https://www.kali.org/tools/veil/","site":true},{"name":"villain","cat":"c2","desc":"C2 framework.","url":"https://www.kali.org/tools/villain/","site":true},{"name":"vim","cat":"system","desc":"Editor teks.","url":"https://pkg.kali.org/pkg/vim","site":false},{"name":"vinetto","cat":"forensics","desc":"Baca thumbnail.","url":"https://www.kali.org/tools/vinetto/","site":true},{"name":"voiphopper","cat":"voip","desc":"VLAN hopping VoIP.","url":"https://www.kali.org/tools/voiphopper/","site":true},{"name":"wafw00f","cat":"web","desc":"Deteksi WAF.","url":"https://www.kali.org/tools/wafw00f/","site":true},{"name":"wapiti","cat":"web","desc":"Scanner vuln web.","url":"https://www.kali.org/tools/wapiti/","site":true},{"name":"watobo","cat":"web","desc":"Web assessment tool.","url":"https://www.kali.org/tools/watobo/","site":true},{"name":"web-cache-vulnerability-scanner","cat":"recon","desc":"Tes web cache poisoning (CLI).","url":"https://www.kali.org/tools/web-cache-vulnerability-scanner/","site":true},{"name":"webacoo","cat":"post","desc":"Web backdoor.","url":"https://www.kali.org/tools/webacoo/","site":true},{"name":"webscarab","cat":"web","desc":"Web security assessment.","url":"https://www.kali.org/tools/webscarab/","site":true},{"name":"webshells","cat":"web","desc":"Kumpulan web shell.","url":"https://www.kali.org/tools/webshells/","site":true},{"name":"weevely","cat":"post","desc":"PHP web shell.","url":"https://www.kali.org/tools/weevely/","site":true},{"name":"wfuzz","cat":"exploit","desc":"Fuzzer web generik.","url":"https://www.kali.org/tools/wfuzz/","site":true},{"name":"wget","cat":"system","desc":"Downloader.","url":"https://pkg.kali.org/pkg/wget","site":false},{"name":"whatweb","cat":"web","desc":"Fingerprint teknologi website.","url":"https://www.kali.org/tools/whatweb/","site":true},{"name":"wifi-honey","cat":"wireless","desc":"Honeypot WiFi.","url":"https://www.kali.org/tools/wifi-honey/","site":true},{"name":"wifiphisher","cat":"wireless","desc":"Phishing WiFi.","url":"https://www.kali.org/tools/wifiphisher/","site":true},{"name":"wifipumpkin3","cat":"network","desc":"Framework serangan rogue access point.","url":"https://www.kali.org/tools/wifipumpkin3/","site":true},{"name":"wifite","cat":"wireless","desc":"Audit WiFi otomatis.","url":"https://www.kali.org/tools/wifite/","site":true},{"name":"wireshark","cat":"network","desc":"Analisis paket jaringan.","url":"https://www.kali.org/tools/wireshark/","site":true},{"name":"witnessme","cat":"recon","desc":"Screenshot web.","url":"https://www.kali.org/tools/witnessme/","site":true},{"name":"wmi","cat":"exploit","desc":"Implementasi klien DCOM/WMI.","url":"https://www.kali.org/tools/wmi/","site":true},{"name":"wordlists","cat":"password","desc":"Kumpulan wordlist Kali.","url":"https://www.kali.org/tools/wordlists/","site":true},{"name":"wpprobe","cat":"web","desc":"WordPress probe.","url":"https://www.kali.org/tools/wpprobe/","site":true},{"name":"wpscan","cat":"web","desc":"WordPress vulnerability scanner.","url":"https://www.kali.org/tools/wpscan/","site":true},{"name":"xplico","cat":"forensics","desc":"Network forensics.","url":"https://www.kali.org/tools/xplico/","site":true},{"name":"xspy","cat":"password","desc":"Sniffer X server.","url":"https://www.kali.org/tools/xspy/","site":true},{"name":"xsser","cat":"web","desc":"Framework XSS.","url":"https://www.kali.org/tools/xsser/","site":true},{"name":"yara","cat":"forensics","desc":"Pencocokan pola malware.","url":"https://www.kali.org/tools/yara/","site":true},{"name":"yersinia","cat":"vuln","desc":"Serangan layer 2.","url":"https://www.kali.org/tools/yersinia/","site":true},{"name":"yq","cat":"system","desc":"YAML processor.","url":"https://pkg.kali.org/pkg/yq","site":false},{"name":"zaproxy","cat":"web","desc":"OWASP ZAP — proxy & scanner web.","url":"https://www.kali.org/tools/zaproxy/","site":true}];
+
+// kategori: label Indonesia + hue warna konsisten (dipakai badge & kartu)
+const CATS = {
+  recon:    { label: 'Reconnaissance',        h: 258 },
+  vuln:     { label: 'Vulnerability Analysis', h: 275 },
+  web:      { label: 'Web Application',       h: 215 },
+  password: { label: 'Password Attacks',      h: 340 },
+  network:  { label: 'Network & Sniffing',    h: 186 },
+  wireless: { label: 'Wireless & RF',         h: 158 },
+  exploit:  { label: 'Exploitation',          h: 24  },
+  post:     { label: 'Post-Exploitation',     h: 44  },
+  c2:       { label: 'Command & Control',     h: 200 },
+  forensics:{ label: 'Forensics',             h: 140 },
+  report:   { label: 'Reporting',             h: 312 },
+  database: { label: 'Database',              h: 100 },
+  voip:     { label: 'VoIP',                  h: 250 },
+  ad:       { label: 'Active Directory',      h: 240 },
+  system:   { label: 'System & Utility',      h: 222 },
+  lab:      { label: 'Lab',                   h: 295 },
+};
+
+const POPULAR = ['nmap', 'metasploit-framework', 'burpsuite', 'wireshark',
+  'sqlmap', 'hashcat', 'aircrack-ng', 'hydra', 'john', 'gobuster',
+  'responder', 'peass-ng'];
+
+// ============================================================
+//  LOGO — pasang template logo yang sama di semua tempat
+// ============================================================
+(function mountLogo() {
+  const tpl = document.getElementById('logoTpl');
+  document.querySelectorAll('[data-logo]').forEach(el => {
+    el.appendChild(tpl.content.cloneNode(true));
+  });
+})();
+
+// ============================================================
+//  AUTH — demo pakai localStorage
+// ============================================================
+const USERS_KEY = 'vortex_users';
+const SESSION_KEY = 'vortex_session';
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveUsers(u) { localStorage.setItem(USERS_KEY, JSON.stringify(u)); }
+function setSession(email) { localStorage.setItem(SESSION_KEY, email); }
+function getSession() { return localStorage.getItem(SESSION_KEY); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
+
+function showMsg(text, type) {
+  const m = document.getElementById('msg');
+  m.textContent = text;
+  m.className = 'msg ' + type;
+  setTimeout(() => { m.className = 'msg'; }, 4000);
+}
+
+function switchTab(tab) {
+  document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+  document.getElementById('msg').className = 'msg';
+}
+
+function doRegister(e) {
+  e.preventDefault();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('regPassword').value;
+  const pw2 = document.getElementById('regPassword2').value;
+
+  if (pw !== pw2) { showMsg('Sandi tidak cocok.', 'error'); return; }
+  if (pw.length < 6) { showMsg('Sandi minimal 6 karakter.', 'error'); return; }
+
+  const users = getUsers();
+  if (users[email]) { showMsg('Email sudah terdaftar. Silakan masuk.', 'error'); return; }
+
+  users[email] = { password: pw, created: Date.now() };
+  saveUsers(users);
+  showMsg('Pendaftaran berhasil! Silakan masuk.', 'success');
+  document.getElementById('regEmail').value = '';
+  document.getElementById('regPassword').value = '';
+  document.getElementById('regPassword2').value = '';
+  setTimeout(() => switchTab('login'), 1200);
+}
+
+function doLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pw = document.getElementById('loginPassword').value;
+
+  const users = getUsers();
+  const user = users[email];
+
+  if (!user) { showMsg('Email belum terdaftar. Silakan daftar dulu.', 'error'); return; }
+  if (user.password !== pw) { showMsg('Sandi salah. Coba lagi.', 'error'); return; }
+
+  setSession(email);
+  showMsg('Berhasil masuk. Mengalihkan...', 'success');
+  setTimeout(() => enterApp(email), 600);
+}
+
+function doLogout() {
+  clearSession();
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('authWrap').style.display = 'flex';
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+  showMsg('Kamu sudah keluar.', 'success');
+}
+
+function enterApp(email) {
+  document.getElementById('authWrap').style.display = 'none';
+  document.getElementById('app').classList.add('active');
+
+  document.getElementById('navEmail').textContent = email;
+  const name = email.split('@')[0];
+  document.getElementById('navAvatar').textContent = name.charAt(0).toUpperCase();
+
+  showPage('home');
+}
+
+// ============================================================
+//  PAGE NAVIGATION — sinkron dengan state aktif di menu
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+  const el = document.getElementById('page-' + name);
+  if (el) el.classList.add('active-page');
+  document.querySelectorAll('.nav-menu button').forEach(b => {
+    const on = b.dataset.page === name;
+    b.classList.toggle('active', on);
+    if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+//  TOOL BROWSER — search + filter kategori
+// ============================================================
+const listEl = document.getElementById('toolList');
+const countEl = document.getElementById('toolCount');
+const searchEl = document.getElementById('searchInput');
+const filtersEl = document.getElementById('filters');
+const catGridEl = document.getElementById('catGrid');
+
+let currentCat = 'all';
+let currentQuery = '';
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function catColor(cat) {
+  const c = CATS[cat];
+  return c ? `hsl(${c.h} 85% 72%)` : 'var(--muted)';
+}
+
+function buildFilters() {
+  const counts = {};
+  TOOLS.forEach(t => { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+  const all = Object.keys(CATS).filter(c => counts[c]);
+  const mk = (cat, label, n) =>
+    `<button type="button" data-cat="${cat}" class="${cat === currentCat ? 'active' : ''}">${label}${n != null ? ` (${n})` : ''}</button>`;
+  filtersEl.innerHTML =
+    mk('all', `Semua (${TOOLS.length})`, null) +
+    all.map(c => mk(c, CATS[c].label, counts[c])).join('');
+}
+
+function render() {
+  const q = currentQuery.toLowerCase().trim();
+  const filtered = TOOLS.filter(t => {
+    const catOk = currentCat === 'all' || t.cat === currentCat;
+    const qOk = !q || t.name.toLowerCase().includes(q) ||
+                (CATS[t.cat] && CATS[t.cat].label.toLowerCase().includes(q)) ||
+                t.desc.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+
+  listEl.innerHTML = '';
+  if (filtered.length === 0) {
+    listEl.innerHTML = '<div class="empty">Tidak ada tool yang cocok. Coba kata kunci lain.</div>';
+  } else {
+    const frag = document.createDocumentFragment();
+    filtered.forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'tool-item';
+      div.innerHTML = `
+        <div class="tool-info">
+          <span class="tool-name">${esc(t.name)}</span><span class="tool-cat" style="color:${catColor(t.cat)}">${esc(CATS[t.cat] ? CATS[t.cat].label : t.cat)}</span>
+          <div class="tool-desc">${esc(t.desc)}</div>
+        </div>
+        <div class="tool-actions">
+          <button type="button" class="tool-copy" data-copy="${esc(t.name)}" title="Salin nama tool">Salin</button>
+          <a class="tool-link" href="${esc(t.url)}" target="_blank" rel="noopener">Dokumentasi ↗</a>
+        </div>`;
+      frag.appendChild(div);
+    });
+    listEl.appendChild(frag);
+  }
+  countEl.textContent = `${filtered.length} tool ditemukan (dari ${TOOLS.length} total)`;
+}
+
+searchEl.addEventListener('input', (e) => { currentQuery = e.target.value; render(); });
+searchEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.target.value = ''; currentQuery = ''; render(); }
+});
+// shortcut "/" fokus ke pencarian
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey &&
+      !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) &&
+      document.getElementById('app').classList.contains('active')) {
+    e.preventDefault();
+    showPage('tools');
+    searchEl.focus();
+  }
+});
+
+filtersEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  currentCat = btn.dataset.cat;
+  filtersEl.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+  render();
+});
+
+// salin nama tool
+listEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.tool-copy');
+  if (!btn) return;
+  const name = btn.dataset.copy;
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = 'Tersalin ✓';
+    setTimeout(() => { btn.textContent = old; }, 1200);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(name).then(done).catch(() => fallbackCopy(name, done));
+  } else {
+    fallbackCopy(name, done);
+  }
+});
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch {}
+  document.body.removeChild(ta);
+}
+
+// ============================================================
+//  HOME — statistik + chip tool populer
+// ============================================================
+(function buildHome() {
+  document.getElementById('statTools').textContent = TOOLS.length;
+  const withCount = Object.keys(CATS).filter(c => TOOLS.some(t => t.cat === c));
+  document.getElementById('statCats').textContent = withCount.length;
+  document.getElementById('aboutCount').textContent = TOOLS.length;
+
+  const row = document.getElementById('popularRow');
+  POPULAR.filter(n => TOOLS.some(t => t.name === n)).forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.innerHTML = `<span class="n">${esc(n)}</span>`;
+    b.onclick = () => {
+      showPage('tools');
+      currentCat = 'all';
+      searchEl.value = n;
+      currentQuery = n;
+      filtersEl.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.cat === 'all'));
+      render();
+    };
+    row.appendChild(b);
+  });
+})();
+
+// ============================================================
+//  KALI DIRECTORY — kartu kategori
+// ============================================================
+(function buildCatGrid() {
+  const counts = {};
+  TOOLS.forEach(t => { counts[t.cat] = (counts[t.cat] || 0) + 1; });
+  Object.keys(CATS).filter(c => counts[c]).forEach(c => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'cat-card';
+    card.innerHTML = `
+      <span class="dot" style="background:${catColor(c)}"></span>
+      <span>
+        <span class="cname">${esc(CATS[c].label)}</span><br>
+        <span class="ccat">${esc(c)}</span>
+      </span>
+      <span class="cnt">${counts[c]}</span>`;
+    card.onclick = () => {
+      showPage('tools');
+      currentCat = c;
+      searchEl.value = '';
+      currentQuery = '';
+      filtersEl.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.cat === c));
+      render();
+    };
+    catGridEl.appendChild(card);
+  });
+  // kartu "Semua"
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'cat-card';
+  all.style.borderColor = 'var(--accent)';
+  all.innerHTML = `
+    <span class="dot" style="background:var(--accent-2)"></span>
+    <span><span class="cname">Semua Kategori</span><br><span class="ccat">all</span></span>
+    <span class="cnt">${TOOLS.length}</span>`;
+  all.onclick = () => showPage('tools');
+  catGridEl.appendChild(all);
+})();
+
+// ============================================================
+//  INIT — pasang filter & cek session
+// ============================================================
+buildFilters();
+render();
+
+(function init() {
+  const session = getSession();
+  if (session) {
+    const users = getUsers();
+    if (users[session]) {
+      enterApp(session);
+      return;
+    }
+    clearSession();
+  }
+  document.getElementById('authWrap').style.display = 'flex';
+  document.getElementById('app').classList.remove('active');
+})();
+</script>
+
+</body>
+</html>
